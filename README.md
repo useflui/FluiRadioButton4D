@@ -189,6 +189,10 @@ end;
 
 ## 🖥️ Projeto Demo
 
+<p align="center">
+  <img src="assets/demo-preview.png" alt="Demonstração interativa do FluiRadioButton4D" width="820">
+</p>
+
 O repositório inclui um projeto de demonstração interativo no padrão visual FLUI dentro da pasta [`demo/`](demo/):
 
 - **Painel lateral de propriedades ao vivo (`Configurações | Props`):** Logo oficial FLUI, fonte **Google Sans** carregada em tempo de execução e controles ao vivo (`TColorBox`, `TTrackBar`, `TComboBox`, `TCheckBox`) para `RadioStyle`, `RadioSize`, `LabelPosition`, `CardRounding`, `CardPadding`, cores, `FilledWhenChecked`, animação 60fps, `Orientation`, `Density`, `Columns`, `ShowFrame` e `Enabled`.
