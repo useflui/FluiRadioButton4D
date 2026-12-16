@@ -1,363 +1,545 @@
 object FormDemo: TFormDemo
   Left = 0
   Top = 0
-  Caption = 'FluiRadioButton4D — Demo Interativa (TFluiRadioButton & TFluiRadioGroup)'
+  Caption = 'FluiRadioButton4D - Demo'
   ClientHeight = 760
-  ClientWidth = 1040
-  Color = 16448250
+  ClientWidth = 1080
+  Color = clWhite
   Font.Charset = DEFAULT_CHARSET
   Font.Color = 1775640
-  Font.Height = -13
-  Font.Name = 'Segoe UI'
+  Font.Height = -12
+  Font.Name = 'Google Sans'
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
+  OnDestroy = FormDestroy
   PixelsPerInch = 96
-  TextHeight = 17
-  object PanelHeader: TPanel
-    Left = 0
-    Top = 0
-    Width = 1040
+  TextHeight = 16
+  object imgFlui: TImage
+    Left = 20
+    Top = 10
+    Width = 160
     Height = 72
-    Align = alTop
+    Center = True
+    Proportional = True
+  end
+  object lbTitleSettings: TLabel
+    Left = 192
+    Top = 30
+    Width = 225
+    Height = 28
+    Caption = 'Configura'#231#245'es | Props'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = 1775640
+    Font.Height = -21
+    Font.Name = 'Google Sans'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object pnlPreviewContainer: TPanel
+    Left = 435
+    Top = 0
+    Width = 645
+    Height = 760
+    Align = alRight
     BevelOuter = bvNone
-    Color = clWhite
+    Color = 16316664
     ParentBackground = False
     TabOrder = 0
-    object LabelTitle: TLabel
-      Left = 24
-      Top = 14
-      Width = 228
-      Height = 28
-      Caption = 'FluiRadioButton4D'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = 1775640
-      Font.Height = -21
-      Font.Name = 'Segoe UI'
-      Font.Style = [fsBold]
-      ParentFont = False
-    end
-    object LabelSubtitle: TLabel
-      Left = 24
-      Top = 44
-      Width = 650
-      Height = 17
-      Caption = 'TFluiRadioButton & TFluiRadioGroup — Pure VCL + GDI+ inspirado no UIAble Radio (setas navegam grupos)'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = 8024433
-      Font.Height = -13
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-    end
-  end
-  object PanelStatus: TPanel
-    Left = 0
-    Top = 720
-    Width = 1040
-    Height = 40
-    Align = alBottom
-    BevelOuter = bvNone
-    Color = clWhite
-    ParentBackground = False
-    TabOrder = 1
-    object LabelStatus: TLabel
-      Left = 24
-      Top = 11
-      Width = 340
-      Height = 17
-      Caption = 'Selecione qualquer opcao ou use Tab + Setas do teclado.'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = 15426341
-      Font.Height = -13
-      Font.Name = 'Segoe UI'
-      Font.Style = [fsBold]
-      ParentFont = False
-    end
-  end
-  object ScrollBoxMain: TScrollBox
-    Left = 0
-    Top = 72
-    Width = 1040
-    Height = 648
-    Align = alClient
-    BorderStyle = bsNone
-    Color = 16448250
-    ParentColor = False
-    TabOrder = 2
-    object PanelSectionCards: TPanel
-      Left = 24
-      Top = 16
-      Width = 984
-      Height = 152
+    object pnlStatus: TPanel
+      Left = 0
+      Top = 720
+      Width = 645
+      Height = 40
+      Align = alBottom
       BevelOuter = bvNone
       Color = clWhite
       ParentBackground = False
       TabOrder = 0
-      object LabelCardsTitle: TLabel
-        Left = 18
-        Top = 14
-        Width = 320
-        Height = 20
-        Caption = '1. Choice Cards (rsCard) — Planos de Assinatura'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = 1775640
-        Font.Height = -15
-        Font.Name = 'Segoe UI'
-        Font.Style = [fsBold]
-        ParentFont = False
-      end
-      object LabelPlanResult: TLabel
-        Left = 720
-        Top = 16
-        Width = 240
-        Height = 17
-        Alignment = taRightJustify
-        Caption = 'Plano ativo: Pro (pro)'
+      object LabelStatus: TLabel
+        Left = 20
+        Top = 11
+        Width = 420
+        Height = 16
+        Caption = 'Selecione qualquer op'#231#227'o ou navegue com Tab + Setas do teclado.'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = 15426341
-        Font.Height = -13
-        Font.Name = 'Segoe UI'
+        Font.Height = -12
+        Font.Name = 'Google Sans'
         Font.Style = [fsBold]
         ParentFont = False
       end
     end
-    object PanelSectionDefault: TPanel
-      Left = 24
-      Top = 184
-      Width = 482
-      Height = 224
-      BevelOuter = bvNone
-      Color = clWhite
-      ParentBackground = False
+    object ScrollBoxPreview: TScrollBox
+      Left = 0
+      Top = 0
+      Width = 645
+      Height = 720
+      Align = alClient
+      BorderStyle = bsNone
+      Color = 16316664
+      ParentColor = False
       TabOrder = 1
-      object LabelDefaultTitle: TLabel
-        Left = 18
-        Top = 14
-        Width = 285
-        Height = 20
-        Caption = '2. Estilo Padrao (rsDefault) + Opcoes'
+      object lbPreviewTitle: TLabel
+        Left = 24
+        Top = 18
+        Width = 230
+        Height = 24
+        Caption = 'Pr'#233'-visualiza'#231#227'o ao vivo'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = 1775640
-        Font.Height = -15
-        Font.Name = 'Segoe UI'
+        Font.Height = -18
+        Font.Name = 'Google Sans'
         Font.Style = [fsBold]
         ParentFont = False
       end
-      object CheckFilled: TCheckBox
-        Left = 18
-        Top = 188
-        Width = 155
-        Height = 20
-        Caption = 'FilledWhenChecked'
-        Checked = True
-        State = cbChecked
+      object pnlCardGroup: TPanel
+        Left = 24
+        Top = 52
+        Width = 590
+        Height = 286
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
         TabOrder = 0
-        OnClick = CheckDefaultOptionsClick
+        object lbGroupSection: TLabel
+          Left = 16
+          Top = 14
+          Width = 290
+          Height = 19
+          Caption = '1. TFluiRadioGroup - Forma de Pagamento'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 1775640
+          Font.Height = -14
+          Font.Name = 'Google Sans'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object LabelGroupResult: TLabel
+          Left = 340
+          Top = 16
+          Width = 234
+          Height = 16
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = 'ItemIndex: 0 | Valor: pix'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 432645
+          Font.Height = -12
+          Font.Name = 'Google Sans'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
       end
-      object CheckLabelLeft: TCheckBox
-        Left = 182
-        Top = 188
-        Width = 145
-        Height = 20
-        Caption = 'Label a Esquerda'
+      object pnlCardPlans: TPanel
+        Left = 24
+        Top = 352
+        Width = 590
+        Height = 244
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
         TabOrder = 1
-        OnClick = CheckDefaultOptionsClick
+        object lbPlansSection: TLabel
+          Left = 16
+          Top = 14
+          Width = 310
+          Height = 19
+          Caption = '2. Choice Cards (rsCard) - Planos de Assinatura'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 1775640
+          Font.Height = -14
+          Font.Name = 'Google Sans'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object LabelPlanResult: TLabel
+          Left = 360
+          Top = 16
+          Width = 214
+          Height = 16
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = 'Plano ativo: pro'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 15426341
+          Font.Height = -12
+          Font.Name = 'Google Sans'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
       end
-      object CheckAnimate: TCheckBox
-        Left = 340
-        Top = 188
-        Width = 125
-        Height = 20
-        Caption = 'Animacao 60fps'
-        Checked = True
-        State = cbChecked
+      object pnlCardPillsSizes: TPanel
+        Left = 24
+        Top = 610
+        Width = 590
+        Height = 224
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
         TabOrder = 2
-        OnClick = CheckDefaultOptionsClick
+        object lbPillsSection: TLabel
+          Left = 16
+          Top = 14
+          Width = 340
+          Height = 19
+          Caption = '3. Estilo Pill (rsPill), Tamanhos e Desabilitado'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 1775640
+          Font.Height = -14
+          Font.Name = 'Google Sans'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object lbSizesCaption: TLabel
+          Left = 16
+          Top = 94
+          Width = 270
+          Height = 16
+          Caption = 'Tamanhos (rzSmall, rzMedium, rzLarge):'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 8024433
+          Font.Height = -12
+          Font.Name = 'Google Sans'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lbDisabledCaption: TLabel
+          Left = 16
+          Top = 156
+          Width = 240
+          Height = 16
+          Caption = 'Estado Desabilitado (Enabled = False):'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 8024433
+          Font.Height = -12
+          Font.Name = 'Google Sans'
+          Font.Style = []
+          ParentFont = False
+        end
       end
     end
-    object PanelSectionPillsSizes: TPanel
-      Left = 526
-      Top = 184
-      Width = 482
-      Height = 224
-      BevelOuter = bvNone
-      Color = clWhite
-      ParentBackground = False
-      TabOrder = 2
-      object LabelPillsTitle: TLabel
-        Left = 18
-        Top = 14
-        Width = 280
-        Height = 20
-        Caption = '3. Estilo Pill (rsPill), Tamanhos e Disabled'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = 1775640
-        Font.Height = -15
-        Font.Name = 'Segoe UI'
-        Font.Style = [fsBold]
-        ParentFont = False
+  end
+  object ScrollBox1: TScrollBox
+    Left = 0
+    Top = 92
+    Width = 435
+    Height = 668
+    Anchors = [akLeft, akTop, akBottom]
+    BorderStyle = bsNone
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 1
+    object gbBasic: TGroupBox
+      Left = 14
+      Top = 6
+      Width = 400
+      Height = 214
+      Caption = ' Estilo e Dimens'#245'es '
+      TabOrder = 0
+      object lbStyle: TLabel
+        Left = 14
+        Top = 24
+        Width = 110
+        Height = 16
+        Caption = 'Estilo (RadioStyle):'
       end
-      object LabelSizesCaption: TLabel
-        Left = 18
-        Top = 94
-        Width = 260
-        Height = 17
-        Caption = 'Tamanhos (rzSmall, rzMedium, rzLarge):'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = 8024433
-        Font.Height = -13
-        Font.Name = 'Segoe UI'
-        Font.Style = []
-        ParentFont = False
+      object lbSize: TLabel
+        Left = 208
+        Top = 24
+        Width = 125
+        Height = 16
+        Caption = 'Tamanho (RadioSize):'
       end
-      object LabelDisabledCaption: TLabel
-        Left = 18
-        Top = 158
-        Width = 220
-        Height = 17
-        Caption = 'Estado Desabilitado (Enabled = False):'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = 8024433
-        Font.Height = -13
-        Font.Name = 'Segoe UI'
-        Font.Style = []
-        ParentFont = False
+      object lbLabelPos: TLabel
+        Left = 14
+        Top = 76
+        Width = 145
+        Height = 16
+        Caption = 'Posi'#231#227'o do R'#243'tulo:'
       end
-    end
-    object PanelSectionGroup: TPanel
-      Left = 24
-      Top = 424
-      Width = 984
-      Height = 356
-      BevelOuter = bvNone
-      Color = clWhite
-      ParentBackground = False
-      TabOrder = 3
-      object LabelGroupTitle: TLabel
-        Left = 18
-        Top = 14
-        Width = 340
-        Height = 20
-        Caption = '4. TFluiRadioGroup — Playground Interativo'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = 1775640
-        Font.Height = -15
-        Font.Name = 'Segoe UI'
-        Font.Style = [fsBold]
-        ParentFont = False
+      object lbRounding: TLabel
+        Left = 14
+        Top = 132
+        Width = 150
+        Height = 16
+        Caption = 'Arredondamento: 10'
       end
-      object LabelGroupStyle: TLabel
-        Left = 18
-        Top = 46
-        Width = 38
-        Height = 17
-        Caption = 'Estilo:'
+      object lbPadding: TLabel
+        Left = 208
+        Top = 132
+        Width = 150
+        Height = 16
+        Caption = 'Padding do Card: 14'
       end
-      object ComboGroupStyle: TComboBox
-        Left = 64
-        Top = 42
-        Width = 115
-        Height = 25
+      object cbbRadioStyle: TComboBox
+        Left = 14
+        Top = 44
+        Width = 178
+        Height = 24
         Style = csDropDownList
         ItemIndex = 1
         TabOrder = 0
         Text = 'rsCard'
-        OnChange = ComboGroupOptionsChange
+        OnChange = AnyPropChange
         Items.Strings = (
           'rsDefault'
           'rsCard'
           'rsPill')
       end
-      object LabelGroupOrientation: TLabel
-        Left = 196
-        Top = 46
-        Width = 68
-        Height = 17
-        Caption = 'Orientacao:'
-      end
-      object ComboGroupOrientation: TComboBox
-        Left = 270
-        Top = 42
-        Width = 120
-        Height = 25
+      object cbbRadioSize: TComboBox
+        Left = 208
+        Top = 44
+        Width = 178
+        Height = 24
         Style = csDropDownList
         ItemIndex = 1
         TabOrder = 1
-        Text = 'roHorizontal'
-        OnChange = ComboGroupOptionsChange
+        Text = 'rzMedium'
+        OnChange = AnyPropChange
+        Items.Strings = (
+          'rzSmall'
+          'rzMedium'
+          'rzLarge')
+      end
+      object cbbLabelPos: TComboBox
+        Left = 14
+        Top = 96
+        Width = 372
+        Height = 24
+        Style = csDropDownList
+        ItemIndex = 0
+        TabOrder = 2
+        Text = 'rlpRight (R'#243'tulo '#224' Direita)'
+        OnChange = AnyPropChange
+        Items.Strings = (
+          'rlpRight (R'#243'tulo '#224' Direita)'
+          'rlpLeft (R'#243'tulo '#224' Esquerda)')
+      end
+      object tbarRounding: TTrackBar
+        Left = 10
+        Top = 154
+        Width = 184
+        Height = 32
+        Max = 24
+        Position = 10
+        TabOrder = 3
+        OnChange = AnyPropChange
+      end
+      object tbarPadding: TTrackBar
+        Left = 204
+        Top = 154
+        Width = 184
+        Height = 32
+        Max = 24
+        Min = 6
+        Position = 14
+        TabOrder = 4
+        OnChange = AnyPropChange
+      end
+    end
+    object gbColors: TGroupBox
+      Left = 14
+      Top = 228
+      Width = 400
+      Height = 216
+      Caption = ' Cores e Indicador '
+      TabOrder = 1
+      object lbAccent: TLabel
+        Left = 14
+        Top = 24
+        Width = 120
+        Height = 16
+        Caption = 'Cor de Destaque:'
+      end
+      object lbBorder: TLabel
+        Left = 208
+        Top = 24
+        Width = 120
+        Height = 16
+        Caption = 'Cor da Borda:'
+      end
+      object lbCardBg: TLabel
+        Left = 14
+        Top = 76
+        Width = 120
+        Height = 16
+        Caption = 'Fundo do Card:'
+      end
+      object lbCardSelBg: TLabel
+        Left = 208
+        Top = 76
+        Width = 135
+        Height = 16
+        Caption = 'Card Selecionado:'
+      end
+      object cbAccentColor: TColorBox
+        Left = 14
+        Top = 44
+        Width = 178
+        Height = 22
+        Style = [cbStandardColors, cbExtendedColors, cbCustomColor, cbPrettyNames]
+        Selected = 15426341
+        TabOrder = 0
+        OnChange = AnyPropChange
+      end
+      object cbBorderColor: TColorBox
+        Left = 208
+        Top = 44
+        Width = 178
+        Height = 22
+        Style = [cbStandardColors, cbExtendedColors, cbCustomColor, cbPrettyNames]
+        Selected = 14210260
+        TabOrder = 1
+        OnChange = AnyPropChange
+      end
+      object cbCardColor: TColorBox
+        Left = 14
+        Top = 96
+        Width = 178
+        Height = 22
+        Style = [cbStandardColors, cbExtendedColors, cbCustomColor, cbPrettyNames]
+        Selected = clWhite
+        TabOrder = 2
+        OnChange = AnyPropChange
+      end
+      object cbCardSelectedColor: TColorBox
+        Left = 208
+        Top = 96
+        Width = 178
+        Height = 22
+        Style = [cbStandardColors, cbExtendedColors, cbCustomColor, cbPrettyNames]
+        Selected = 16774895
+        TabOrder = 3
+        OnChange = AnyPropChange
+      end
+      object chkFilled: TCheckBox
+        Left = 14
+        Top = 132
+        Width = 360
+        Height = 20
+        Caption = 'Preenchido ao selecionar (FilledWhenChecked)'
+        Checked = True
+        State = cbChecked
+        TabOrder = 4
+        OnClick = AnyPropChange
+      end
+      object chkAnimate: TCheckBox
+        Left = 14
+        Top = 158
+        Width = 360
+        Height = 20
+        Caption = 'Anima'#231#227'o suave 60fps (Animate)'
+        Checked = True
+        State = cbChecked
+        TabOrder = 5
+        OnClick = AnyPropChange
+      end
+      object chkCardBold: TCheckBox
+        Left = 14
+        Top = 184
+        Width = 360
+        Height = 20
+        Caption = 'T'#237'tulo em negrito no Card (CardBoldCaption)'
+        Checked = True
+        State = cbChecked
+        TabOrder = 6
+        OnClick = AnyPropChange
+      end
+    end
+    object gbGroup: TGroupBox
+      Left = 14
+      Top = 452
+      Width = 400
+      Height = 202
+      Caption = ' Layout do TFluiRadioGroup '
+      TabOrder = 2
+      object lbOrientation: TLabel
+        Left = 14
+        Top = 24
+        Width = 100
+        Height = 16
+        Caption = 'Orienta'#231#227'o:'
+      end
+      object lbDensity: TLabel
+        Left = 208
+        Top = 24
+        Width = 100
+        Height = 16
+        Caption = 'Densidade:'
+      end
+      object lbColumns: TLabel
+        Left = 14
+        Top = 76
+        Width = 100
+        Height = 16
+        Caption = 'Colunas:'
+      end
+      object cbbOrientation: TComboBox
+        Left = 14
+        Top = 44
+        Width = 178
+        Height = 24
+        Style = csDropDownList
+        ItemIndex = 0
+        TabOrder = 0
+        Text = 'roVertical'
+        OnChange = AnyPropChange
         Items.Strings = (
           'roVertical'
           'roHorizontal')
       end
-      object LabelGroupDensity: TLabel
-        Left = 408
-        Top = 46
-        Width = 68
-        Height = 17
-        Caption = 'Densidade:'
-      end
-      object ComboGroupDensity: TComboBox
-        Left = 482
-        Top = 42
-        Width = 130
-        Height = 25
+      object cbbDensity: TComboBox
+        Left = 208
+        Top = 44
+        Width = 178
+        Height = 24
         Style = csDropDownList
         ItemIndex = 1
-        TabOrder = 2
+        TabOrder = 1
         Text = 'rdDefault'
-        OnChange = ComboGroupOptionsChange
+        OnChange = AnyPropChange
         Items.Strings = (
           'rdCompact'
           'rdDefault'
           'rdComfortable')
       end
-      object LabelGroupColumns: TLabel
-        Left = 630
-        Top = 46
-        Width = 54
-        Height = 17
-        Caption = 'Colunas:'
-      end
-      object ComboGroupColumns: TComboBox
-        Left = 690
-        Top = 42
-        Width = 65
-        Height = 25
+      object cbbColumns: TComboBox
+        Left = 14
+        Top = 96
+        Width = 178
+        Height = 24
         Style = csDropDownList
         ItemIndex = 0
-        TabOrder = 3
-        Text = '1'
-        OnChange = ComboGroupOptionsChange
+        TabOrder = 2
+        Text = '1 coluna'
+        OnChange = AnyPropChange
         Items.Strings = (
-          '1'
-          '2'
-          '3')
+          '1 coluna'
+          '2 colunas'
+          '3 colunas')
       end
-      object CheckGroupEnabled: TCheckBox
-        Left = 774
-        Top = 45
-        Width = 85
+      object chkShowFrame: TCheckBox
+        Left = 14
+        Top = 136
+        Width = 360
         Height = 20
-        Caption = 'Enabled'
+        Caption = 'Exibir moldura no grupo (ShowFrame)'
+        Checked = True
+        State = cbChecked
+        TabOrder = 3
+        OnClick = AnyPropChange
+      end
+      object chkEnabled: TCheckBox
+        Left = 14
+        Top = 164
+        Width = 360
+        Height = 20
+        Caption = 'Habilitado (Enabled)'
         Checked = True
         State = cbChecked
         TabOrder = 4
-        OnClick = ComboGroupOptionsChange
-      end
-      object LabelGroupResult: TLabel
-        Left = 774
-        Top = 16
-        Width = 190
-        Height = 17
-        Alignment = taRightJustify
-        Caption = 'SelectedValue: pix'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = 432645
-        Font.Height = -13
-        Font.Name = 'Segoe UI'
-        Font.Style = [fsBold]
-        ParentFont = False
+        OnClick = AnyPropChange
       end
     end
   end

@@ -1,8 +1,10 @@
-program DemoRadioButton;
+﻿program DemoRadioButton;
 
 uses
   Vcl.Forms,
   UFormDemo in 'UFormDemo.pas' {FormDemo};
+
+{$R 'DemoRadioButton.res'}
 
 begin
   Application.Initialize;
