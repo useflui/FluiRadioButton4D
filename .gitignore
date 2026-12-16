@@ -1,0 +1,38 @@
+# Delphi compiled binaries & build output
+build/
+Win32/
+Win64/
+demo/Win32/
+demo/Win64/
+*.dcu
+*.bpl
+*.dcp
+*.exe
+*.dll
+*.obj
+*.o
+*.hpp
+*.rsm
+*.map
+*.drc
+*.err
+
+# Delphi IDE & user state
+*.local
+*.identcache
+*.dsk
+*.stat
+*.tvsconfig
+*.otares
+*.deployproj
+*.cfg
+*.dof
+
+# Delphi history & recovery backups
+__history/
+__recovery/
+*.~*
+
+# OS files
+Thumbs.db
+.DS_Store
