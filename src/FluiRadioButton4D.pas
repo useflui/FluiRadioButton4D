@@ -1,4 +1,4 @@
-unit FluiRadioButton4D;
+﻿unit FluiRadioButton4D;
 
 interface
 
@@ -372,12 +372,26 @@ type
   end;
 
 procedure Register;
+function FluiRegisterPrivateFontFile(const AFileName: string): Boolean;
 
 implementation
 
 const
   ANIM_DURATION_MS = 160;
   ANIM_INTERVAL_MS = 16;
+
+var
+  GPrivateFontCollection: TGPPrivateFontCollection = nil;
+
+function FluiRegisterPrivateFontFile(const AFileName: string): Boolean;
+begin
+  Result := False;
+  if not FileExists(AFileName) then
+    Exit;
+  if not Assigned(GPrivateFontCollection) then
+    GPrivateFontCollection := TGPPrivateFontCollection.Create;
+  Result := GPrivateFontCollection.AddFontFile(AFileName) = Ok;
+end;
 
 function ColorToGPColor(AColor: TColor; AAlpha: Byte = 255): TGPColor;
 var
@@ -442,15 +456,26 @@ begin
     LSize := 9.0;
   LStyle := FontStyleToGDIPlus(AFont.Style, AForceBold);
 
-  AFamily := TGPFontFamily.Create(AFont.Name);
-  if AFamily.GetLastStatus <> Ok then
+  AFamily := nil;
+  if Assigned(GPrivateFontCollection) then
   begin
-    AFamily.Free;
-    AFamily := TGPFontFamily.Create('Segoe UI');
+    AFamily := TGPFontFamily.Create(AFont.Name, GPrivateFontCollection);
+    if AFamily.GetLastStatus <> Ok then
+      FreeAndNil(AFamily);
+  end;
+
+  if not Assigned(AFamily) then
+  begin
+    AFamily := TGPFontFamily.Create(AFont.Name);
     if AFamily.GetLastStatus <> Ok then
     begin
       AFamily.Free;
-      AFamily := TGPFontFamily.Create('Arial');
+      AFamily := TGPFontFamily.Create('Segoe UI');
+      if AFamily.GetLastStatus <> Ok then
+      begin
+        AFamily.Free;
+        AFamily := TGPFontFamily.Create('Arial');
+      end;
     end;
   end;
 
@@ -500,12 +525,12 @@ begin
   Width := 200;
   Height := 34;
 
-  Font.Name := 'Segoe UI';
+  Font.Name := 'Google Sans';
   Font.Size := 10;
   Font.Color := FLUI_ZINC_900;
 
   FDescriptionFont := TFont.Create;
-  FDescriptionFont.Name := 'Segoe UI';
+  FDescriptionFont.Name := 'Google Sans';
   FDescriptionFont.Size := 9;
   FDescriptionFont.Color := FLUI_ZINC_500;
   FDescriptionFont.OnChange := DescriptionFontChanged;
@@ -1784,73 +1809,76 @@ end;
 constructor TFluiRadioGroup.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  ControlStyle := ControlStyle + [csOpaque, csSetCaption] - [csAcceptsControls];
-  DoubleBuffered := True;
-  TabStop := False;
+  Inc(FUpdating);
+  try
+    ControlStyle := ControlStyle + [csOpaque, csSetCaption] - [csAcceptsControls];
+    DoubleBuffered := True;
+    TabStop := False;
 
-  Width := 280;
-  Height := 160;
+    FButtons := TList.Create;
 
-  Font.Name := 'Segoe UI';
-  Font.Size := 10;
-  Font.Color := FLUI_ZINC_900;
+    FItems := TStringList.Create;
+    FItems.OnChange := StringsChanged;
 
-  FCaptionFont := TFont.Create;
-  FCaptionFont.Name := 'Segoe UI';
-  FCaptionFont.Size := 10;
-  FCaptionFont.Style := [fsBold];
-  FCaptionFont.Color := FLUI_ZINC_900;
-  FCaptionFont.OnChange := FontOptionChanged;
+    FDescriptions := TStringList.Create;
+    FDescriptions.OnChange := StringsChanged;
 
-  FDescriptionFont := TFont.Create;
-  FDescriptionFont.Name := 'Segoe UI';
-  FDescriptionFont.Size := 9;
-  FDescriptionFont.Color := FLUI_ZINC_500;
-  FDescriptionFont.OnChange := FontOptionChanged;
+    FValues := TStringList.Create;
+    FValues.OnChange := StringsChanged;
 
-  FItems := TStringList.Create;
-  FItems.OnChange := StringsChanged;
+    FCaptionFont := TFont.Create;
+    FCaptionFont.Name := 'Google Sans';
+    FCaptionFont.Size := 10;
+    FCaptionFont.Style := [fsBold];
+    FCaptionFont.Color := FLUI_ZINC_900;
+    FCaptionFont.OnChange := FontOptionChanged;
 
-  FDescriptions := TStringList.Create;
-  FDescriptions.OnChange := StringsChanged;
+    FDescriptionFont := TFont.Create;
+    FDescriptionFont.Name := 'Google Sans';
+    FDescriptionFont.Size := 9;
+    FDescriptionFont.Color := FLUI_ZINC_500;
+    FDescriptionFont.OnChange := FontOptionChanged;
 
-  FValues := TStringList.Create;
-  FValues.OnChange := StringsChanged;
+    Width := 280;
+    Height := 160;
 
-  FButtons := TList.Create;
+    Font.Name := 'Google Sans';
+    Font.Size := 10;
+    Font.Color := FLUI_ZINC_900;
 
-  FItemIndex := -1;
-  FOrientation := roVertical;
-  FDensity := rdDefault;
-  FRadioStyle := rsDefault;
-  FRadioSize := rzMedium;
-  FLabelPosition := rlpRight;
-  FColumns := 1;
-  FItemSpacing := -1;
-  FItemHeight := 0;
+    FItemIndex := -1;
+    FOrientation := roVertical;
+    FDensity := rdDefault;
+    FRadioStyle := rsDefault;
+    FRadioSize := rzMedium;
+    FLabelPosition := rlpRight;
+    FColumns := 1;
+    FItemSpacing := -1;
+    FItemHeight := 0;
 
-  FAccentColor := FLUI_BLUE_600;
-  FBorderColor := FLUI_ZINC_300;
-  FHoverBorderColor := FLUI_BLUE_600;
-  FFocusRingColor := FLUI_BLUE_600;
-  FDotColor := clWhite;
-  FFilledWhenChecked := True;
-  FAnimate := True;
+    FAccentColor := FLUI_BLUE_600;
+    FBorderColor := FLUI_ZINC_300;
+    FHoverBorderColor := FLUI_BLUE_600;
+    FFocusRingColor := FLUI_BLUE_600;
+    FDotColor := clWhite;
+    FFilledWhenChecked := True;
+    FAnimate := True;
 
-  FCardRounding := 10;
-  FCardColor := clWhite;
-  FCardSelectedColor := FLUI_BLUE_50;
-  FCardHoverColor := FLUI_ZINC_50;
-  FCardBorderColor := FLUI_ZINC_200;
-  FCardSelectedBorderColor := FLUI_BLUE_600;
-  FCardPadding := -1;
-  FCardBoldCaption := True;
+    FCardRounding := 10;
+    FCardColor := clWhite;
+    FCardSelectedColor := FLUI_BLUE_50;
+    FCardHoverColor := FLUI_ZINC_50;
+    FCardBorderColor := FLUI_ZINC_200;
+    FCardSelectedBorderColor := FLUI_BLUE_600;
+    FCardPadding := -1;
+    FCardBoldCaption := True;
 
-  FShowFrame := False;
-  FFrameColor := FLUI_ZINC_200;
-  FFrameRounding := 10;
-
-  FUpdating := 0;
+    FShowFrame := False;
+    FFrameColor := FLUI_ZINC_200;
+    FFrameRounding := 10;
+  finally
+    Dec(FUpdating);
+  end;
 end;
 
 destructor TFluiRadioGroup.Destroy;
@@ -1858,13 +1886,19 @@ var
   I: Integer;
 begin
   Inc(FUpdating);
-  FItems.OnChange := nil;
-  FDescriptions.OnChange := nil;
-  FValues.OnChange := nil;
+  if Assigned(FItems) then
+    FItems.OnChange := nil;
+  if Assigned(FDescriptions) then
+    FDescriptions.OnChange := nil;
+  if Assigned(FValues) then
+    FValues.OnChange := nil;
 
-  for I := FButtons.Count - 1 downto 0 do
-    TObject(FButtons[I]).Free;
-  FreeAndNil(FButtons);
+  if Assigned(FButtons) then
+  begin
+    for I := FButtons.Count - 1 downto 0 do
+      TObject(FButtons[I]).Free;
+    FreeAndNil(FButtons);
+  end;
 
   FreeAndNil(FValues);
   FreeAndNil(FDescriptions);
@@ -2167,6 +2201,8 @@ var
   LBtn: TFluiRadioButton;
   LCardPad: Integer;
 begin
+  if not Assigned(FButtons) then
+    Exit;
   LCardPad := GetEffectiveCardPadding;
 
   for I := 0 to FButtons.Count - 1 do
@@ -2220,7 +2256,7 @@ var
   I, LRow, LCol: Integer;
   LBtn: TFluiRadioButton;
 begin
-  if (FButtons.Count = 0) or (csDestroying in ComponentState) then
+  if (not Assigned(FButtons)) or (FButtons.Count = 0) or (csDestroying in ComponentState) then
     Exit;
 
   LCols := GetEffectiveColumns;
@@ -2728,5 +2764,10 @@ procedure Register;
 begin
   RegisterComponents('FLUI', [TFluiRadioButton, TFluiRadioGroup]);
 end;
+
+initialization
+
+finalization
+  FreeAndNil(GPrivateFontCollection);
 
 end.
