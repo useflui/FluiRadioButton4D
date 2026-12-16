@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/FLUI-logo.png" alt="FLUI RadioButton 4D Logo" width="280">
+</p>
+
 <h1 align="center">FluiRadioButton4D</h1>
 
 <p align="center">
@@ -83,7 +87,7 @@
 | `Value` | `string` | `''` | Valor lógico associado à opção (ex: `'pro'`, `'pix'`). |
 | `Caption` | `TCaption` | `''` | Título principal exibido ao lado do indicador. |
 | `Description` | `string` | `''` | Subtítulo descritivo exibido abaixo do título. |
-| `DescriptionFont` | `TFont` | `Segoe UI 9, Zinc-500` | Fonte do texto de descrição. |
+| `DescriptionFont` | `TFont` | `Google Sans 9, Zinc-500` | Fonte do texto de descrição (com fallback automático para `Segoe UI`). |
 | `GroupIndex` | `Integer` | `0` | Agrupamento lógico para exclusão mútua e navegação por setas entre irmãos no mesmo `Parent`. |
 | `OnChange` | `TNotifyEvent` | `nil` | Disparado quando o radio button é selecionado. |
 | `OnCheckedChanged` | `TNotifyEvent` | `nil` | Disparado sempre que o estado `Checked` muda (`True` ou `False`). |
@@ -185,12 +189,10 @@ end;
 
 ## 🖥️ Projeto Demo
 
-O repositório inclui um projeto de demonstração interativo na pasta [`demo/`](demo/):
+O repositório inclui um projeto de demonstração interativo no padrão visual FLUI dentro da pasta [`demo/`](demo/):
 
-- **Choice Cards (`rsCard`):** Seleção de planos (`Starter`, `Pro`, `Enterprise`) com título em negrito, descrição e borda de destaque.
-- **Estilo Padrão (`rsDefault`):** Opções com descrição e toggles ao vivo para `FilledWhenChecked`, `LabelPosition` (`rlpLeft` / `rlpRight`) e animação 60fps.
-- **Estilo Pill (`rsPill`), Tamanhos e Estado Desabilitado:** Demonstração com cor Emerald, escalas `rzSmall`/`rzMedium`/`rzLarge` e estado `Enabled = False`.
-- **Playground `TFluiRadioGroup`:** Alterne em tempo real entre estilos, orientação (`roVertical`/`roHorizontal`), densidade (`rdCompact`/`rdDefault`/`rdComfortable`), número de colunas e estado habilitado.
+- **Painel lateral de propriedades ao vivo (`Configurações | Props`):** Logo oficial FLUI, fonte **Google Sans** carregada em tempo de execução e controles ao vivo (`TColorBox`, `TTrackBar`, `TComboBox`, `TCheckBox`) para `RadioStyle`, `RadioSize`, `LabelPosition`, `CardRounding`, `CardPadding`, cores, `FilledWhenChecked`, animação 60fps, `Orientation`, `Density`, `Columns`, `ShowFrame` e `Enabled`.
+- **Pré-visualização ao vivo (`#F8F8F8`):** Demonstra `TFluiRadioGroup`, **Choice Cards (`rsCard`)** de planos de assinatura, estilo **Pill (`rsPill`)** com destaque Emerald, escalas `rzSmall`/`rzMedium`/`rzLarge` e estado desabilitado.
 
 ---
 
